@@ -8,6 +8,9 @@ on:
 jobs:
     ci:
         runs-on: ubuntu-latest
+        strategy:
+          matrix:
+            node-version: [18.x, 20.x]
         steps:
        
         - name: Checkout code
@@ -16,7 +19,7 @@ jobs:
         - name: Setup Node.js
           uses: actions/setup-node@v4
           with:
-           node-version: '18'
+           node-version: ${{matrix}}
            cache: 'npm'
          
         - name: Install deps
